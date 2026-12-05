@@ -1,4 +1,5 @@
 package tn.esprit.wiemguiche4cce2.Domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -18,6 +19,7 @@ public class Equipement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     long idEquipement;
     String libelle;
+    @JsonIgnore
     @ManyToMany(mappedBy = "equipements")
     List<Vehicule> vehicules;
 }

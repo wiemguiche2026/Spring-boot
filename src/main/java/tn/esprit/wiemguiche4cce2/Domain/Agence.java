@@ -1,5 +1,6 @@
 package tn.esprit.wiemguiche4cce2.Domain;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -22,7 +23,7 @@ public class Agence {
     String nom;
     String adresse;
     String telephone;
-
+    @JsonManagedReference
     @OneToMany(mappedBy = "agence")
     List<Vehicule> vehicules;
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
